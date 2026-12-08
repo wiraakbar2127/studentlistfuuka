@@ -137,13 +137,13 @@ const TX={id:{title:"Absensi 出席管理",search:"Cari nama / kode…",allco:"S
 legend:"Ketuk kotak: kosong → ◯ hadir → 奥 Okumura → 遅 telat → 欠 absen → 病 sakit → 休 libur. Merah = Sabtu/Minggu/libur. Abu-abu = belum masuk Jepang. Garis-garis = sudah 配属 (data tetap tersimpan).",
 nm:"氏名 Nama",nmS:"Nama",tot:"合計<br>hari",info:(a,b,c)=>`Tampil ${a} siswa · aktif ${b} · sudah 配属 ${c}`,
 hzAlready:e=>`Sudah 配属 (${e}). Batalkan 配属?`,hzCancel:"Ya, batalkan",close:"Tutup",hzAsk:"Siswa ini berangkat ke perusahaan (配属). Data absen tetap tersimpan.",hzDate:"Tanggal 配属",save:"Simpan",cancel:"Batal",
-fEdit:"Edit siswa",fSns:"Kontak SNS",fTel:"",crTitle:"Atur foto",crHint:"Geser foto untuk mengatur posisi, slider untuk zoom",crOk:"Gunakan",fNew:"Tambah siswa baru",pick:"Pilih foto",fName:"Nama (huruf latin)",fKana:"Nama katakana (boleh kosong)",fBirth:"Tanggal lahir",fCo:"Perusahaan",fJob:"Pekerjaan",fUn:"Koperasi (組合)",fCtry:"Negara",fEn:"Tanggal masuk Jepang (入国日)",fAs:"Tanggal 配属 (boleh kosong)",
+fEdit:"Edit siswa",fG:"Jenis kelamin 性別",fSns:"Kontak SNS",fTel:"",crTitle:"Atur foto",crHint:"Geser foto untuk mengatur posisi, slider untuk zoom",crOk:"Gunakan",fNew:"Tambah siswa baru",pick:"Pilih foto",fName:"Nama (huruf latin)",fKana:"Nama katakana (boleh kosong)",fBirth:"Tanggal lahir",fCo:"Perusahaan",fJob:"Pekerjaan",fUn:"Koperasi (組合)",fCtry:"Negara",fEn:"Tanggal masuk Jepang (入国日)",fAs:"Tanggal 配属 (boleh kosong)",
 c_ID:"Indonesia",c_VN:"Vietnam",c_TH:"Thailand",c_CN:"China",c_x:"Lainnya",code:"Kode",notyet:"belum",went:"sudah berangkat",abs:"Absensi",yrs:n=>` (${n} th)`,addPh:"Tambah foto",chPh:"Ganti foto",edit:"Edit",delAsk:"Hapus siswa ini dari daftar?",delYes:"Hapus"},
 jp:{title:"出席管理",search:"名前・コードで検索…",allco:"全ての会社",st0:"全員",st1:"配属前（在籍中）",st2:"配属済み",add:"+ 生徒追加",today:"今日",lg:"<svg viewBox='0 0 30 20'><rect width='30' height='10' fill='#e70011'/><rect y='10' width='30' height='10' fill='#fff'/><rect width='30' height='20' fill='none' stroke='#cfd6e0'/></svg>",dl:"ダウンロード",piket:"掃除当番",rapor:"評価報告書",rpSaved:d=>`保存済み ${d}`,rpNone:"未保存",copy:"コピー",paste:"貼り付け",clr:"クリア",unsel:"選択解除",selm:"範囲選択",
 legend:"セルをタップ：空白 → ◯出席 → 奥 奥村先生 → 遅 遅刻 → 欠 欠席 → 病 病気 → 休 休み。赤＝土日・休み。灰色＝入国前。斜線＝配属済み（データは保存されます）。",
 nm:"氏名",nmS:"氏名",tot:"合計<br>日数",info:(a,b,c)=>`表示 ${a}名 · 在籍 ${b}名 · 配属済み ${c}名`,
 hzAlready:e=>`配属済み（${e}）。配属を取り消しますか？`,hzCancel:"取り消す",close:"閉じる",hzAsk:"この生徒は会社へ配属されます。出席データは保存されます。",hzDate:"配属日",save:"保存",cancel:"キャンセル",
-fEdit:"生徒を編集",fSns:"連絡先 (SNS)",fTel:"",crTitle:"写真の調整",crHint:"ドラッグで位置調整・スライダーで拡大",crOk:"決定",fNew:"生徒を追加",pick:"写真を選ぶ",fName:"氏名（ローマ字）",fKana:"カタカナ名（任意）",fBirth:"生年月日",fCo:"会社",fJob:"仕事",fUn:"組合",fCtry:"国",fEn:"入国日",fAs:"配属日（任意）",
+fEdit:"生徒を編集",fG:"性別",fSns:"連絡先 (SNS)",fTel:"",crTitle:"写真の調整",crHint:"ドラッグで位置調整・スライダーで拡大",crOk:"決定",fNew:"生徒を追加",pick:"写真を選ぶ",fName:"氏名（ローマ字）",fKana:"カタカナ名（任意）",fBirth:"生年月日",fCo:"会社",fJob:"仕事",fUn:"組合",fCtry:"国",fEn:"入国日",fAs:"配属日（任意）",
 c_ID:"インドネシア",c_VN:"ベトナム",c_TH:"タイ",c_CN:"中国",c_x:"その他",code:"コード",notyet:"未配属",went:"出発済み",abs:"出席",yrs:n=>`（${n}歳）`,addPh:"写真を追加",chPh:"写真を変更",edit:"編集",delAsk:"この生徒を一覧から削除しますか？",delYes:"削除"}};
 const tr=(k,...a)=>{const v=TX[L][k]??TX.id[k];return typeof v=="function"?v(...a):v};
 const MN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"],WDI=["Mg","Sn","Sl","Rb","Km","Jm","Sb"];
@@ -185,9 +185,9 @@ function hzDlg(id){const p=P.find(q=>q.id==id),e=eff(p);
 function hzSet(id,v){HZ[id]=v;sv("hz",HZ);cl();render()}
 function addDlg(id){const p=id?P.find(q=>q.id==id):{},v=(k,d)=>(p[k]||d||"").toString().replace(/"/g,"&quot;"),e=id?eff(p)||"":"";
  PEND=id?(PH[id]||null):null;const pc=PEND,CT=[["ID","c_ID"],["VN","c_VN"],["TH","c_TH"],["CN","c_CN"],["-","c_x"]];
- md(`<b>${tr(id?"fEdit":"fNew")}</b><div class="av" id="pv"${pc?` style="background:url('${pc}') center/cover"`:""}>${pc?"":"?"}</div><label style="text-align:center"><span style="color:var(--ac);cursor:pointer;font-size:.8rem">${tr("pick")}</span><input type="file" accept="image/*" hidden onchange="prevPh(this)"></label><label>${tr("fName")}</label><input id="fn" value="${v("nm")}"><label>${tr("fKana")}</label><input id="fl" value="${v("kana")}"><label>${tr("fBirth")}</label><input type="date" id="fb" value="${v("b")}"><label>${tr("fCo")}</label><input id="fc" value="${v("co")}"><label>${tr("fJob")}</label><input id="fj" value="${v("job")}"><label>${tr("fUn")}</label><input id="fu" value="${v("un")}"><label>${tr("fSns")}</label><input id="fs" placeholder="WhatsApp / Facebook / +81..." value="${v("sns")}"><label>${tr("fCtry")}</label><select id="fk">${CT.map(o=>`<option value="${o[0]}"${o[0]==p.k?" selected":""}>${tr(o[1])}</option>`).join("")}</select><label>${tr("fEn")}</label><input type="date" id="fe" value="${v("en",TODAY)}"><label>${tr("fAs")}</label><input type="date" id="fa" value="${e}"><div class="bt"><button class="pri" onclick="addOk('${id||""}')">${tr("save")}</button><button onclick="cl()">${tr("cancel")}</button></div>`)}
+ md(`<b>${tr(id?"fEdit":"fNew")}</b><div class="av" id="pv"${pc?` style="background:url('${pc}') center/cover"`:""}>${pc?"":"?"}</div><label style="text-align:center"><span style="color:var(--ac);cursor:pointer;font-size:.8rem">${tr("pick")}</span><input type="file" accept="image/*" hidden onchange="prevPh(this)"></label><label>${tr("fName")}</label><input id="fn" value="${v("nm")}"><label>${tr("fKana")}</label><input id="fl" value="${v("kana")}"><label>${tr("fBirth")}</label><input type="date" id="fb" value="${v("b")}"><label>${tr("fCo")}</label><input id="fc" value="${v("co")}"><label>${tr("fJob")}</label><input id="fj" value="${v("job")}"><label>${tr("fUn")}</label><input id="fu" value="${v("un")}"><label>${tr("fSns")}</label><input id="fs" placeholder="WhatsApp / Facebook / +81..." value="${v("sns")}"><label>${tr("fCtry")}</label><select id="fk">${CT.map(o=>`<option value="${o[0]}"${o[0]==p.k?" selected":""}>${tr(o[1])}</option>`).join("")}</select><label>${tr("fG")}</label><select id="fg"><option value=""></option><option value="男"${p.g=="男"?" selected":""}>男</option><option value="女"${p.g=="女"?" selected":""}>女</option></select><label>${tr("fEn")}</label><input type="date" id="fe" value="${v("en",TODAY)}"><label>${tr("fAs")}</label><input type="date" id="fa" value="${e}"><div class="bt"><button class="pri" onclick="addOk('${id||""}')">${tr("save")}</button><button onclick="cl()">${tr("cancel")}</button></div>`)}
 function addOk(id){const nw=!id,nm=$("fn").value.trim().toUpperCase();if(!nm||!$("fe").value){$("fn").style.borderColor="#dc2626";return}
- const f={nm,kana:$("fl").value.trim(),b:$("fb").value,co:$("fc").value.trim()||"-",job:$("fj").value.trim()||"-",un:$("fu").value.trim(),sns:$("fs").value.trim(),k:$("fk").value,en:$("fe").value};
+ const f={nm,kana:$("fl").value.trim(),b:$("fb").value,co:$("fc").value.trim()||"-",job:$("fj").value.trim()||"-",un:$("fu").value.trim(),sns:$("fs").value.trim(),k:$("fk").value,g:$("fg").value,en:$("fe").value};
  if(id){const p=P.find(q=>q.id==id);Object.assign(p,f);if(p.x)sv("extra",X);else{ED[id]=f;sv("ed",ED)}HZ[id]=$("fa").value;sv("hz",HZ)}
  else{const s=Object.assign(f,{id:"FK"+String(Math.max(78,...P.map(p=>+p.id.slice(2)),...GN.map(g=>+g.slice(2)))+1).padStart(4,"0"),no:Math.max(0,...P.map(p=>p.no))+1,as:$("fa").value,x:1});X.push(s);sv("extra",X);P.push(s);id=s.id}
  if(PEND){PH[id]=PEND;sv("ph",PH)}
@@ -204,9 +204,103 @@ function prevPh(inp){rsz(inp,u=>{PEND=u;$("pv").style.background="url('"+u+"') c
 function setPh(id,inp){rsz(inp,u=>{PH[id]=u;sv("ph",PH);pfDlg(id)})}
 function delDlg(id){const p=P.find(q=>q.id==id);md(`<b>${p.nm}</b><p>${tr("delAsk")}</p><div class="bt"><button class="pri" style="background:#dc2626" onclick="delOk('${id}')">${tr("delYes")}</button><button onclick="cl()">${tr("cancel")}</button></div>`)}
 function delOk(id){const i=P.findIndex(p=>p.id==id),p=P[i];P.splice(i,1);if(p.x){X=X.filter(x=>x.id!=id);sv("extra",X)}else{GN.push(id);sv("gone",GN)}cl();opts();render()}
-function csv(){const L2=[["No",tr("code"),tr("nmS"),tr("fCo"),"配属","出席","遅刻","欠席","病気","休","合計",...days.map(d=>d.x)]];
- P.forEach(p=>{const t=tot(p);L2.push([p.no,p.id,p.nm,p.co,eff(p)||"",t.H+t.O,t.T,t.A,t.S,t.R,t.H+t.O+t.T+t.R,...days.map(d=>d.x<p.en?"":(SY[gs(p,d.x)]||(d.we?"休":"")))])});
- saveFile("rekap-absen.csv","\ufeff"+L2.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")}
+/* ===== xlsx writer (tanpa library) ===== */
+const XL=(()=>{
+ const enc=new TextEncoder(),X=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const T=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+ const crc=b=>{let c=-1;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0};
+ const u16=n=>[n&255,n>>>8&255],u32=n=>[n&255,n>>>8&255,n>>>16&255,n>>>24&255];
+ function zip(files){const out=[],cd=[];let off=0;
+  files.forEach(([n,s])=>{const nb=enc.encode(n),d=enc.encode(s),c=crc(d);
+   const lh=new Uint8Array([0x50,0x4b,3,4,...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...nb]);
+   out.push(lh,d);
+   cd.push(new Uint8Array([0x50,0x4b,1,2,...u16(20),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0x21),...u32(c),...u32(d.length),...u32(d.length),...u16(nb.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(off),...nb]));
+   off+=lh.length+d.length});
+  const cs=cd.reduce((a,b)=>a+b.length,0);
+  const end=new Uint8Array([0x50,0x4b,5,6,...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cs),...u32(off),...u16(0)]);
+  return new Blob([...out,...cd,end],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+ const cl=n=>{let s="";while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=(n-1-m)/26}return s};
+ function book(){
+  const fonts=[],fills=[],borders=[],nfs=[],xfs=[],cache={};
+  const idx=(a,x)=>{let i=a.indexOf(x);if(i<0){a.push(x);i=a.length-1}return i};
+  idx(fonts,'<font><sz val="11"/><name val="ＭＳ Ｐゴシック"/><family val="3"/></font>');
+  idx(fills,'<fill><patternFill patternType="none"/></fill>');idx(fills,'<fill><patternFill patternType="gray125"/></fill>');
+  idx(borders,'<border><left/><right/><top/><bottom/><diagonal/></border>');
+  xfs.push('<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>');
+  function S(o){const k=JSON.stringify(o);if(cache[k]!==undefined)return cache[k];
+   const f=idx(fonts,`<font>${o.b?"<b/>":""}<sz val="${o.sz||11}"/><color rgb="FF${o.c||"000000"}"/><name val="ＭＳ Ｐゴシック"/><family val="3"/></font>`),
+    fl=o.fill?idx(fills,`<fill><patternFill patternType="solid"><fgColor rgb="FF${o.fill}"/><bgColor indexed="64"/></patternFill></fill>`):0,
+    bd=o.bd?idx(borders,`<border>${["left","right","top","bottom"].map(s=>`<${s} style="thin"><color rgb="FF${o.bd}"/></${s}>`).join("")}<diagonal/></border>`):0,
+    nf=o.nf?164+idx(nfs,o.nf):0;
+   xfs.push(`<xf numFmtId="${nf}" fontId="${f}" fillId="${fl}" borderId="${bd}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"${nf?' applyNumberFormat="1"':""}><alignment horizontal="${o.h||"center"}" vertical="${o.v||"center"}"${o.w?' wrapText="1"':""}${o.sh?' shrinkToFit="1"':""}/></xf>`);
+   return cache[k]=xfs.length-1}
+  const sheets=[];
+  function sheet(name,op){op=op||{};const cells={},merges=[],cw={},rh={};
+   const sh={name,op,
+    put(r,c,v,s){(cells[r]=cells[r]||{})[c]={v,s}},
+    mrg(r1,c1,r2,c2,v,s){for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)sh.put(r,c,r==r1&&c==c1?v:null,s);if(r1!=r2||c1!=c2)merges.push(cl(c1)+r1+":"+cl(c2)+r2)},
+    width(c,w){cw[c]=w},height(r,h){rh[r]=h},
+    xml(){const rs=Object.keys(cells).map(Number).sort((a,b)=>a-b);let mr=1,mc=1;
+     const sd=rs.map(r=>{const cs=Object.keys(cells[r]).map(Number).sort((a,b)=>a-b);mr=Math.max(mr,r);
+      return`<row r="${r}"${rh[r]?` ht="${rh[r]}" customHeight="1"`:""}>`+cs.map(c=>{mc=Math.max(mc,c);const {v,s}=cells[r][c],a=cl(c)+r;
+       return v===null||v===undefined||v===""?`<c r="${a}" s="${s}"/>`:typeof v=="number"?`<c r="${a}" s="${s}"><v>${v}</v></c>`:`<c r="${a}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`}).join("")+"</row>"}).join("");
+     const cols=Object.keys(cw).map(Number).sort((a,b)=>a-b).map(c=>`<col min="${c}" max="${c}" width="${cw[c]}" customWidth="1"/>`).join("");
+     const fz=op.freeze?`<pane${op.freeze[0]?` xSplit="${op.freeze[0]}"`:""}${op.freeze[1]?` ySplit="${op.freeze[1]}"`:""} topLeftCell="${cl(op.freeze[0]+1)}${op.freeze[1]+1}" activePane="${op.freeze[0]&&op.freeze[1]?"bottomRight":op.freeze[1]?"bottomLeft":"topRight"}" state="frozen"/>`:"";
+     return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr>${op.tab?`<tabColor rgb="FF${op.tab}"/>`:""}<pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:${cl(mc)}${mr}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"${op.zoom?` zoomScale="${op.zoom}"`:""}>${fz}</sheetView></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols>${cols}</cols><sheetData>${sd}</sheetData>${merges.length?`<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join("")}</mergeCells>`:""}<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="${op.land?"landscape":"portrait"}" fitToWidth="1" fitToHeight="0"/></worksheet>`}};
+   sheets.push(sh);return sh}
+  function blob(){
+   const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+   const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+   const dn_=sheets.map((s,i)=>s.op.titles?`<definedName name="_xlnm.Print_Titles" localSheetId="${i}">'${s.name}'!$${s.op.titles[0]}:$${s.op.titles[1]}</definedName>`:"").join("");
+   const wb=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${sheets.map((s,i)=>`<sheet name="${X(s.name)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets>${dn_?`<definedNames>${dn_}</definedNames>`:""}</workbook>`;
+   const wr=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+   const st=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${nfs.length?`<numFmts count="${nfs.length}">${nfs.map((f,i)=>`<numFmt numFmtId="${164+i}" formatCode="${X(f)}"/>`).join("")}</numFmts>`:""}<fonts count="${fonts.length}">${fonts.join("")}</fonts><fills count="${fills.length}">${fills.join("")}</fills><borders count="${borders.length}">${borders.join("")}</borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${xfs.length}">${xfs.join("")}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+   return zip([["[Content_Types].xml",ct],["_rels/.rels",rels],["xl/workbook.xml",wb],["xl/_rels/workbook.xml.rels",wr],["xl/styles.xml",st],...sheets.map((s,i)=>["xl/worksheets/sheet"+(i+1)+".xml",s.xml()])])}
+  return{S,sheet,blob}}
+ return{book,cl}})();
+const CJ={ID:"インドネシア",VN:"ベトナム",TH:"タイ",CN:"中国"},xser=s=>s?Date.parse(s+"T00:00:00Z")/864e5+25569:null;
+function csv(){
+ const B=XL.book(),S=B.S,NAVY="1F3864",LINE="8EA0B8",INK="1B2430",NR=P.filter(p=>!eff(p));
+ /* --- 名簿 --- */
+ const m=B.sheet("名簿",{land:1,titles:[2,3],tab:NAVY,zoom:80});
+ [13,13,13,33,18.4,32.6,13,11.1,25.5,8.75,21.4,13,13,17,4.25].forEach((w,i)=>m.width(i+1,w));
+ m.height(1,84);m.mrg(1,1,1,15,"名簿",S({sz:48,b:1,c:NAVY}));
+ const hs=S({sz:20,b:1,c:"FFFFFF",fill:NAVY,bd:LINE});
+ [[1,1,"番号"],[2,4,"氏名"],[5,6,"カタカナ"],[7,8,"国籍"],[9,9,"生年月日"],[10,10,"性別"],[11,11,"職種"],[12,13,"会社"],[14,15,"入国日"]].forEach(([a,b,t])=>m.mrg(2,a,3,b,t,hs));
+ m.height(2,22);m.height(3,22);
+ NR.forEach((p,i)=>{const r=4+i*2,z=i%2?"EEF3FA":"FFFFFF",b=o=>S(Object.assign({sz:20,b:1,c:INK,fill:z,bd:LINE},o));
+  m.height(r,42);m.height(r+1,42);
+  m.mrg(r,1,r+1,1,p.no,b());
+  m.mrg(r,2,r+1,4,p.nm,b({sh:1}));
+  m.mrg(r,5,r+1,6,p.kana||"",b({sh:1}));
+  m.mrg(r,7,r+1,8,CJ[p.k]||"",b({sh:1}));
+  m.mrg(r,9,r+1,9,xser(p.b),b({sz:17,nf:'yyyy"年"m"月"d"日"',sh:1}));
+  m.mrg(r,10,r+1,10,p.g||"",b());
+  m.mrg(r,11,r+1,11,p.job&&p.job!="-"?p.job:"",b({sh:1}));
+  m.mrg(r,12,r+1,13,p.co&&p.co!="-"?p.co:"",b({sh:1}));
+  m.mrg(r,14,r+1,15,xser(p.en),b({sz:16,nf:'yyyy"年"m"月"d"日"',sh:1}))});
+ const fr=4+NR.length*2+1;m.height(fr,22);m.mrg(fr,1,fr,15,`計 ${NR.length}名　　作成日 ${TODAY}`,S({sz:12,c:"6B778C",h:"right"}));
+ /* --- 出席 --- */
+ const a=B.sheet("出席",{land:1,freeze:[3,2],tab:"2BB3A0",titles:[1,2]});
+ const hd=S({sz:11,b:1,c:"FFFFFF",fill:NAVY,bd:LINE,w:1}),
+  fx=["No","Kode","Nama","Perusahaan","配属","出席","遅刻","欠席","病気","休","合計"];
+ [5,9,26,24,11,6,6,6,6,6,7].forEach((w,i)=>a.width(i+1,w));
+ fx.forEach((t,i)=>a.mrg(1,i+1,2,i+1,t,hd));
+ a.height(1,20);a.height(2,20);
+ days.forEach((d,i)=>{const c=12+i,f=d.we?"C0504D":NAVY;a.width(c,4.6);
+  a.put(1,c,(+d.x.slice(5,7))+"/"+(+d.x.slice(8)),S({sz:10,b:1,c:"FFFFFF",fill:f,bd:LINE}));
+  a.put(2,c,WD[d.w],S({sz:10,b:1,c:"FFFFFF",fill:f,bd:LINE}))});
+ const tn=S({sz:11,c:INK,bd:LINE}),tl=S({sz:11,c:INK,bd:LINE,h:"left",sh:1}),tb=S({sz:11,b:1,c:INK,bd:LINE,fill:"EEF3FA"}),
+  MF={O:"DDF1E4",T:"FFF1BF",A:"F6C6C6",S:"D6E4F7"};
+ P.forEach((p,i)=>{const r=3+i,t=tot(p),e=eff(p),z=i%2?"F7F9FC":"FFFFFF";a.height(r,20);
+  a.put(r,1,p.no,S({sz:11,c:INK,bd:LINE,fill:z}));a.put(r,2,p.id,S({sz:11,c:INK,bd:LINE,fill:z}));
+  a.put(r,3,p.nm,S({sz:11,b:1,c:INK,bd:LINE,fill:z,h:"left",sh:1}));a.put(r,4,p.co,S({sz:11,c:INK,bd:LINE,fill:z,h:"left",sh:1}));
+  a.put(r,5,e||"",S({sz:10,c:INK,bd:LINE,fill:z,sh:1}));
+  [t.H+t.O,t.T,t.A,t.S,t.R,t.H+t.O+t.T+t.R].forEach((v,j)=>a.put(r,6+j,v,j==5?tb:S({sz:11,c:INK,bd:LINE,fill:z})));
+  days.forEach((d,j)=>{const c=12+j,x=d.x;let v="",f=null;
+   if(x<p.en)f="D9D9D9";else if(e&&x>=e){v="配";f="E4E4E4"}else{const g=gs(p,x);v=SY[g]||(d.we?"休":"");f=MF[g]||(g=="R"||(!g&&d.we)?"FBE3E3":null)}
+   a.put(r,c,v,S({sz:11,c:INK,bd:LINE,fill:f}))})});
+ saveFile("名簿_"+TODAY+".xlsx",B.blob(),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")}
 function setL(){L=L=="id"?"jp":"id";sv("lang",L);applyLang()}
 function applyLang(){document.documentElement.lang=L=="jp"?"ja":"id";
  document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=tr(e.dataset.t));
@@ -327,11 +421,11 @@ function nvCsv(){const rs=nact(),T=cur(),days=Array.from({length:T.n},(_,i)=>i+1
 applyLang();jump();
 /* ===== file saving + backup ===== */
 function saveFile(name,text,mime){
- const blob=new Blob([text],{type:mime+";charset=utf-8"});
+ const bin=text instanceof Blob,blob=bin?text:new Blob([text],{type:mime+";charset=utf-8"});
  let file=null;try{file=new File([blob],name,{type:mime})}catch(e){}
  const framed=(()=>{try{return window.top!==window.self}catch(e){return true}})();
  const mob=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
- const dl=()=>{try{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},10000);if(framed)txtDlg(name,text)}catch(e){txtDlg(name,text)}};
+ const dl=()=>{try{const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},10000);if(framed&&!bin)txtDlg(name,text)}catch(e){if(!bin)txtDlg(name,text)}};
  if(mob&&file&&navigator.canShare&&navigator.share){let ok=false;try{ok=navigator.canShare({files:[file]})}catch(e){}
   if(ok){navigator.share({files:[file],title:name}).catch(e=>{if(!e||e.name!=="AbortError")dl()});return}}
  dl()}
