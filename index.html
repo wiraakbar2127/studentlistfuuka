@@ -77,6 +77,12 @@ th.d.we{background:#fecaca;color:#b91c1c}th.d.tdy{background:var(--ac);color:#ff
 #nv{display:none;position:fixed;inset:0;z-index:60;background:#eef2f7;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
 #nv .ob{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--bd);background:#fff}#nv .ob b{flex:1;font-size:.9rem}
 #nvtabs{display:flex;gap:6px;padding:8px 10px 0;overflow-x:auto}#nvtabs button{white-space:nowrap}#nvtabs button.on{background:#7c3aed;color:#fff;border-color:transparent}
+#kwt{display:none;flex:none;margin:8px 10px 0;padding:8px 10px;background:#fff;border:1px solid var(--bd);border-radius:8px;font-size:.8rem}
+#kwt .ks1,#kwt .ks2{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}#kwt .ks2{margin-top:6px;padding-top:6px;border-top:1px solid var(--bd)}
+#kwt label{display:flex;gap:4px;align-items:center;color:var(--mu)}#kwt input{padding:4px 6px}#kwtn{width:62px}#kwt b{font-variant-numeric:tabular-nums}
+#kwtc{font-size:1rem}#kwtp{color:#7c3aed;font-size:1rem}#kwtw{flex:1;min-width:120px}#kwtl{font-size:2rem;line-height:1;min-width:92px;text-align:right}
+#kwt.low .ks2{color:#b45309}#kwt.over{background:#fee2e2;border-color:#dc2626}#kwt.over .ks2{color:#b91c1c}
+@media(max-width:720px){#kwt[style*="block"]+#nvi{max-height:2.8em;overflow:auto;flex:none}}
 #nvi{font-size:.76rem;color:var(--mu);padding:6px 10px}
 #nvg{flex:1;overflow:auto;margin:0 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border:1px solid var(--bd);border-radius:8px}
 .nt th.h1{top:0;height:24px;min-width:56px}.nt th.h2{top:24px;height:36px;background:#fef9c3}
@@ -123,7 +129,7 @@ th.d.we{background:#fecaca;color:#b91c1c}th.d.tdy{background:var(--ac);color:#ff
 
 <div id="cr"><div class="cb"><b data-t="crTitle"></b><p data-t="crHint" style="font-size:.75rem;color:var(--mu);margin:4px 0 8px"></p><canvas id="cc" width="240" height="320"></canvas><input type="range" id="cz" min="100" max="300" value="100" style="width:100%;margin-top:8px"><div class="bt"><button class="pri" id="cok" data-t="crOk"></button><button id="cno" data-t="cancel"></button></div></div></div>
 <div id="ov"><div class="ob"><b id="ot"></b><button onclick="closeOv()" data-t="close"></button></div><iframe id="fr"></iframe></div>
-<div id="nv"><div class="ob"><b id="nvt"></b><button onclick="nvCsv()">CSV</button><button onclick="closeNilai()" data-t="close"></button></div><div id="nvtabs"></div><div id="nvi"></div><div id="nvg"></div><div id="nvq"></div></div>
+<div id="nv"><div class="ob"><b id="nvt"></b><button onclick="nvCsv()">CSV</button><button onclick="closeNilai()" data-t="close"></button></div><div id="nvtabs"></div><div id="kwt"></div><div id="nvi"></div><div id="nvg"></div><div id="nvq"></div></div>
 <div id="szv"><div class="ob"><b id="szt"></b><button class="pri" onclick="szXlsx()" data-t="szXl"></button><button onclick="closeSz()" data-t="close"></button></div><div class="zbar"><input id="szi"><select id="szp"></select><button class="pri" onclick="szAdd()" data-t="szAdd"></button><button onclick="szAddAll()" data-t="szAll"></button></div><div id="szh"></div><div id="szg"></div></div>
 <div id="mo" onclick="if(event.target==this)cl()"><div id="mb"></div></div>
 <script id="embedded-data" type="application/json">{}</script>
@@ -401,7 +407,7 @@ const nlet=a=>a===null?"":"ABCDE"[5-Math.min(5,Math.max(1,Math.round(a/20)))];
 function nvLetters(id){const o={};NT.forEach(t=>{const a=navg(t.k,id,t.n);if(a!==null)o[t.k]=nlet(a)});return o}
 function nrow(p){const o=NV[NTAB].b[p.id]||{},hc=nvCol(p,cur()),hn=nvDayNo(p);let c="";if(cur().f){for(let d=1;d<=cur().n;d++){const m=o[d]||{},f=(x,ph)=>`<input type="number" min="0" inputmode="numeric" placeholder="${ph}" data-s="${x}|${p.id}|${d}" value="${m[x]??""}">`;c+=`<td class="vc kc${d==hc?" td":""}" data-d="${d}"><div class="kr">${f("p","PU")}${f("s","SU")}</div><div class="kr">${f("m","mnt")}<i>:</i>${f("c","dtk")}</div><small></small></td>`}}else if(cur().th){const used=Object.values(o).map(x=>x&&x.t).filter(Boolean);for(let d=1;d<=cur().n;d++){const m=o[d]||{};let op=`<option value="">Tema</option>`;for(let i=1;i<=30;i++)if(i==m.t||!used.includes(i))op+=`<option value="${i}"${i==m.t?" selected":""}>${i}</option>`;c+=`<td class="vc tc${d==hc?" td":""}" data-d="${d}"><select data-th="${p.id}|${d}">${op}</select><input type="number" min="0" max="10" step="any" inputmode="decimal" enterkeyhint="next" data-v="${p.id}|${d}" value="${m.v??""}"><small></small></td>`}}else for(let d=1;d<=cur().n;d++)c+=`<td class="vc${d==hc?" td":""}" data-d="${d}"><input type="number" min="0" step="any" inputmode="decimal" enterkeyhint="next" data-b="${p.id}|${d}" value="${o[d]??""}"><small></small></td>`;
  return`<tr data-id="${p.id}"><td class="s0">${p.no}</td><td class="s1"><b>${esc(p.nm)}</b><br><small>${esc(p.co)}${hn>=1?" · "+tr("nvDay",hn):""}</small></td>${c}<td class="r r1"></td><td class="r r0"></td></tr>`}
-function nvRender(){nvqHide();const rs=nact(),T=cur();let h1="",h2="",ft="";
+function nvRender(){nvqHide();kwtBar();const rs=nact(),T=cur();let h1="",h2="",ft="";
  for(let d=1;d<=T.n;d++){h1+=`<th class="h1">${tr(T.u,d)}</th>`;if(!T.th)h2+=`<th class="h2"><input type="number" min="1" inputmode="numeric" data-q="${d}" value="${nq(T.k,d)}"></th>`;ft+=`<td class="fa" data-d="${d}"></td>`}
  $("nvtabs").innerHTML=NT.map(t=>`<button class="${t.k==NTAB?"on":""}" onclick="nvTab('${t.k}')">${tr(t.t)}</button>`).join("");
  $("nvt").textContent=tr("nilai")+" · "+tr(T.t)+" · "+tr("nvSub",rs.length);$("nvi").textContent=rs.length?tr(T.f?"nvHintK":T.th?"nvHintC":"nvHint")+" "+tr("nvTd"):tr("nvNone");
@@ -429,7 +435,7 @@ $("nvq").addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(!
  b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.mk==z.r[i]));
  const v=nvqSc(z);if(v===null)delete z.v;else z.v=v;
  const iv=document.querySelector(`#nvg input[data-v="${id}|${d}"]`);if(iv)iv.value=v===null?"":v;
- sv("nilai",NV);nupd();nvqSum()});
+ sv("nilai",NV);nupd();nvqSum();if(KWR&&KWR.id==id&&KWR.d==d&&n&&z.r.slice(0,n).every(Boolean))kwtStop()});
 $("nvq").addEventListener("input",e=>{const x=e.target.dataset.e;if(!x)return;const[w,t,i]=x.split("|").map(Number);KW[t][1][i][w]=e.target.textContent;KWE[t+"|"+i]=KW[t][1][i];sv("kw",KWE)});
 $("nvq").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset.e){e.preventDefault();e.target.blur()}});
 $("nvg").addEventListener("click",e=>{if(NTAB!="conv")return;const td=e.target.closest("td.s1");if(!td)return;const row=td.parentNode,id=row.dataset.id,p=P.find(x=>x.id+""==id),o=NV.conv.b[id]||{},hc=nvCol(p,cur());let d=hc&&(o[hc]||{}).t?hc:0;
@@ -447,7 +453,7 @@ function nupd(){const k=NTAB,n=cur().n,cs=Array(n+1).fill(0),cn=Array(n+1).fill(
 $("nvg").addEventListener("input",e=>{const t=e.target,q=t.dataset.q,b=t.dataset.b,o=NV[NTAB];
  if(q){const v=+t.value;if(!(v>0))return;o.q[q]=v}
  else if(b){const[id,d]=b.split("|"),m=o.b[id]=o.b[id]||{};if(t.value==="")delete m[d];else m[d]=+t.value}
- else if(t.dataset.th||t.dataset.v){const[id,d]=(t.dataset.th||t.dataset.v).split("|"),m=o.b[id]=o.b[id]||{},z=m[d]=m[d]||{},f=t.dataset.th?"t":"v";if(t.value==="")delete z[f];else z[f]=+t.value;if(f=="t"){if(z.r){delete z.r;delete z.v;const iv=document.querySelector(`#nvg input[data-v="${id}|${d}"]`);if(iv)iv.value=""}nvThRow(id);nvqShow(id,d)}}
+ else if(t.dataset.th||t.dataset.v){const[id,d]=(t.dataset.th||t.dataset.v).split("|"),m=o.b[id]=o.b[id]||{},z=m[d]=m[d]||{},f=t.dataset.th?"t":"v";if(t.value==="")delete z[f];else z[f]=+t.value;if(f=="t"){if(z.r){delete z.r;delete z.v;const iv=document.querySelector(`#nvg input[data-v="${id}|${d}"]`);if(iv)iv.value=""}nvThRow(id);nvqShow(id,d);if(z.t)kwtStart(id,d);else kwtStop()}}
  else if(t.dataset.s){const[f,id,d]=t.dataset.s.split("|"),m=o.b[id]=o.b[id]||{},z=m[d]=m[d]||{};if(t.value==="")delete z[f];else z[f]=+t.value}
  else return;sv("nilai",NV);nupd()});
 $("nvg").addEventListener("keydown",e=>{const t=e.target,k=e.key,a=t.dataset.s,b=t.dataset.b,v=t.dataset.v;if(!(a||b||v)||(k!="Enter"&&k!="ArrowDown"&&k!="ArrowUp"))return;e.preventDefault();
@@ -457,6 +463,42 @@ function nvCsv(){const rs=nact(),T=cur(),days=Array.from({length:T.n},(_,i)=>i+1
  const L2=[["No",tr("code"),tr("nmS"),tr("fCo"),...days.map(d=>tr(T.u,d)),"Rata-rata","Rapor"]];if(!T.f&&!T.th)L2.push(["","","",tr("nvSoal"),...days.map(d=>nq(T.k,d)),"",""]);
  rs.forEach(p=>{const a=navg(T.k,p.id,T.n);L2.push([p.no,p.id,p.nm,p.co,...days.map(d=>{const v=nsc(T.k,p.id,d),o=(NV[T.k].b[p.id]||{})[d]||{};return T.th?(o.t||o.v!==undefined?`Tema ${o.t??"?"} = ${v??""}`:""):T.f?(Object.keys(o).length?`PU${o.p??""} SU${o.s??""} ${o.m??""}:${o.c??0} = ${v??""}`:""):(v===null?"":v)}),a===null?"":a,nlet(a)])});
  saveFile("nilai_"+T.k+"_"+TODAY+".csv","\ufeff"+L2.map(r=>r.map(q).join(",")).join("\n"),"text/csv")}
+
+/* ===== timer kaiwa ===== */
+let KWT=ld("kwt",{}),KWR=null,KWA=null;
+if(KWT.day!==TODAY)KWT={day:TODAY,a:"",b:"",n:KWT.n||""};
+const kwtx=(id,jp)=>L=="jp"?jp:id;
+const kwtHM=s=>{const[h,m]=s.split(":").map(Number);return h*3600+m*60};
+const kwtF=s=>{s=Math.abs(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+":"+n2(m):n2(m))+":"+n2(s%60)};
+const kwtN=()=>+KWT.n>0?Math.floor(+KWT.n):nact().length;
+function kwtPer(){if(!KWT.a||!KWT.b||!kwtN())return 0;return Math.max(0,Math.floor((kwtHM(KWT.b)-kwtHM(KWT.a))/kwtN()))}
+const kwtName=id=>{const p=P.find(x=>x.id+""==id);return p?p.nm:""};
+function kwtBar(){const e=$("kwt");if(NTAB!="conv"){e.style.display="none";return}
+ e.style.display="block";
+ e.innerHTML=`<div class="ks1"><span>🕒 <b id="kwtc"></b></span><label>${kwtx("Mulai","開始")}<input type="time" id="kwta" value="${KWT.a}"></label><label>${kwtx("Selesai","終了")}<input type="time" id="kwtb" value="${KWT.b}"></label><label>${kwtx("Siswa","人数")}<input type="number" id="kwtn" min="1" inputmode="numeric" value="${kwtN()}"></label><span>${kwtx("Per anak","1人")} <b id="kwtp"></b></span><span id="kwts"></span></div><div class="ks2"><span id="kwtw"></span><b id="kwtl"></b><button class="pri" id="kwtgo"></button><button id="kwtst">■ Stop</button></div>`;
+ kwtTick()}
+function kwtBeep(){try{for(let i=0;i<3;i++){const o=KWA.createOscillator(),g=KWA.createGain(),t=KWA.currentTime+i*.35;o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(KWA.destination);o.start(t);o.stop(t+.22)}}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}}
+function kwtTick(){const now=new Date(),sec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
+ let left=null;if(KWR){left=Math.ceil((KWR.end-Date.now())/1000);if(left<=0&&!KWR.rang){KWR.rang=1;kwtBeep()}}
+ const e=$("kwt");if(!$("kwtc"))return;
+ const per=kwtPer();
+ $("kwtc").textContent=now.toLocaleTimeString("id-ID",{hour12:false}).replace(/\./g,":");
+ $("kwtp").textContent=per?kwtF(per):"–";
+ let s="";if(KWT.a&&KWT.b){if(!per)s=kwtx("⚠ Jam selesai harus setelah jam mulai","⚠ 終了時刻を確認してください");else{const r=kwtHM(KWT.b)-sec;s=r>0?kwtx("Sisa sesi ","残り ")+kwtF(r):kwtx("⚠ Waktu sesi habis","⚠ 終了時刻を過ぎました")}}$("kwts").textContent=s;
+ $("kwtw").textContent=KWR?kwtName(KWR.id)+" · "+tr("nvDay",KWR.d)+(left<=0?kwtx(" · WAKTU HABIS"," · 時間切れ"):""):NQ?kwtName(NQ[0])+" · "+tr("nvDay",NQ[1]):per?kwtx("Pilih tema → timer langsung jalan","テーマを選ぶとタイマー開始"):kwtx("Isi jam selesai dulu","先に終了時刻を入力してください");
+ $("kwtl").textContent=KWR?(left<0?"+":"")+kwtF(left):per?kwtF(per):"";
+ $("kwtgo").textContent=KWR?kwtx("↻ Ulang","↻ やり直し"):kwtx("▶ Mulai","▶ 開始");
+ $("kwtgo").style.display=per&&(KWR||NQ)?"":"none";$("kwtst").style.display=KWR?"":"none";
+ e.classList.toggle("low",left!==null&&left>0&&left<=30);e.classList.toggle("over",left!==null&&left<=0)}
+function kwtStart(id,d){const per=kwtPer();if(!per){KWR=null;kwtTick();return}
+ try{KWA=KWA||new(window.AudioContext||window.webkitAudioContext)();KWA.resume()}catch(e){}
+ KWR={id,d,end:Date.now()+per*1000};kwtTick()}
+function kwtStop(){KWR=null;kwtTick()}
+$("kwt").addEventListener("input",e=>{const k={kwta:"a",kwtb:"b",kwtn:"n"}[e.target.id];if(!k)return;KWT[k]=e.target.value;
+ if(k=="b"&&!KWT.a&&KWT.b){const t=new Date();KWT.a=n2(t.getHours())+":"+n2(t.getMinutes());$("kwta").value=KWT.a}
+ sv("kwt",KWT);kwtTick()});
+$("kwt").addEventListener("click",e=>{if(e.target.id=="kwtgo"){const x=KWR?[KWR.id,KWR.d]:NQ;if(x)kwtStart(x[0],x[1])}else if(e.target.id=="kwtst")kwtStop()});
+setInterval(kwtTick,250);
 
 /* ===== 服装サイズ (ukuran seragam) ===== */
 Object.assign(TX.id,{size:"服装サイズ",szXl:"⬇ Excel",szAdd:"+ Tambah",szAll:"+ Semua yang masih di senta",szTi:"Judul tabel (nama koperasi)",szPick:"— Pilih siswa dari data —",szDone:"配属済",
