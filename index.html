@@ -131,7 +131,7 @@ body.mob #g{max-height:none;overflow:visible}
 <div id="warn"></div>
 <div class="bar">
 <input id="q" placeholder="Cari nama / kode…" style="flex:1 1 130px">
-<select id="co"><option value="">Semua perusahaan</option></select>
+<select id="co"><option value="">Semua perusahaan</option></select><select id="ku"><option value="">Semua kumiai</option></select>
 <select id="st"><option value="">Semua siswa</option><option value="a">Belum 配属 (aktif)</option><option value="d">Sudah 配属</option></select>
 </div>
 <div class="bar"><button class="pri" onclick="addDlg()" data-t="add"></button><button onclick="jump()" data-t="today"></button><button onclick="csv()" data-t="dl"></button><button class="bkc" id="bkb" onclick="bkDlg()" data-t="bk"></button><span style="flex:1"></span><button class="zb" onclick="openSz()" data-t="size"></button><button class="nl" onclick="openNilai()" data-t="nilai"></button><button class="pk" onclick="openPiket()" data-t="piket"></button><button class="lgb" onclick="setL()" data-t="lg" title="Bahasa / 言語" aria-label="Bahasa / 言語"></button></div>
@@ -188,7 +188,8 @@ let days=[];
 let mxi=-1,lm="";
 function mkDays(){mxi=-1;lm="";const a=dn(P.length?P[0].en:TODAY),b=dn(END);days=[];for(let t=a;t<=b;t++){const x=iso(t),w=new Date(t*864e5).getUTCDay();days.push({x,w,we:w==0||w==6,mo:+x.slice(5,7),ms:x.slice(8)=="01",mx:(mxi+=x.slice(0,7)!=lm?1:0,lm=x.slice(0,7),mxi)})}}
 const WD="日月火水木金土";
-function opts(){const s=$("co"),v=s.value;s.innerHTML=`<option value="">${tr("allco")}</option>`+[...new Set(P.map(p=>p.co))].map(c=>`<option>${c}</option>`).join("");s.value=v}
+function opsKu(){const s=$("ku"),v=s.value,a=[...new Set(P.map(p=>p.un).filter(Boolean))];s.innerHTML=`<option value="">${L=="jp"?"全ての組合":"Semua kumiai"}</option>`+a.map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join("");s.value=a.includes(v)?v:""}
+function opts(){opsKu();const s=$("co"),v=s.value;s.innerHTML=`<option value="">${tr("allco")}</option>`+[...new Set(P.map(p=>p.co))].map(c=>`<option>${c}</option>`).join("");s.value=v}
 function tot(p){const t={H:0,O:0,T:0,A:0,S:0,R:0},e=eff(p);days.forEach(d=>{const s=gs(p,d.x);if(s=="R"){if(d.x<=TODAY)t.R++}else if(s in t)t[s]++;else if(!s&&d.we&&d.x<=TODAY&&d.x>=p.en&&(!e||d.x<e))t.R++});return t}
 function row(p){const e=eff(p),t=tot(p);
  const c=days.map(d=>{const x=d.x;if(x<p.en)return`<td class="off${d.ms?" ms":""}"></td>`;const s=gs(p,x);
@@ -220,8 +221,8 @@ const MOB=matchMedia("(max-width:720px),(pointer:coarse) and (max-height:500px)"
 function mobList(g){const q=$("q").value.toLowerCase(),rs=P.filter(p=>q?(p.nm+p.id).toLowerCase().includes(q):!eff(p));
  g.innerHTML=mobHead()+(rs.map(p=>`<button class="ml2" data-p="${p.id}"><i>${p.no}</i><span><b>${esc(p.nm)}</b><small>${esc(p.co)}</small></span></button>`).join("")||`<p style="padding:12px">${L=="jp"?"該当者なし":"Tidak ada siswa"}</p>`);syncHs()}
 function render(){const g=$("g"),sl=g.scrollLeft,st=g.scrollTop;mkDays();document.body.classList.toggle("mob",MOB.matches);if(MOB.matches){mobList(g);return}
- const q=$("q").value.toLowerCase(),c=$("co").value,f=$("st").value;
- const rs=P.filter(p=>(!c||p.co==c)&&(!q||(p.nm+p.id).toLowerCase().includes(q))&&(!f||(f=="d")==!!eff(p)));
+ const q=$("q").value.toLowerCase(),c=$("co").value,f=$("st").value,ku=$("ku").value;
+ const rs=P.filter(p=>(!ku||p.un==ku)&&(!c||p.co==c)&&(!q||(p.nm+p.id).toLowerCase().includes(q))&&(!f||(f=="d")==!!eff(p)));
  let ms="",last="",n=0;
  let mi=0;const mh=()=>`<th class="m m${mi%3}${mi?" ms":""}" colspan="${n}"><span class="ml">${ml(last)}</span></th>`;days.forEach(d=>{const m=d.x.slice(0,7);if(m!=last){if(last){ms+=mh();mi++}last=m;n=0}n++});ms+=mh();
  const ds=days.map(d=>`<th class="d m${d.mx%3}${d.we?" we":""}${d.x==TODAY?" tdy":""}${d.ms?" ms":""}" id="d_${d.x}">${+d.x.slice(8)}<br>${wdn(d.w)}</th>`).join("");
@@ -234,7 +235,7 @@ $("g").onclick=e=>{const td=e.target.closest("td.c");
   if(n)d[id]=n;else if(sg(p,x))d[id]="-";else delete d[id];sv("absen",D);$("r_"+id).outerHTML=row(p);markSel();return}
  const pn=e.target.closest("[data-p]");if(pn)return pfDlg(pn.dataset.p);const ed=e.target.closest("[data-ed]");if(ed)return addDlg(ed.dataset.ed);
  const b=e.target.closest("[data-h]");if(b)return hzDlg(b.dataset.h);const dl=e.target.closest("[data-del]");if(dl)delDlg(dl.dataset.del)};
-["q","co","st"].forEach(i=>$(i).oninput=()=>{SEL=ANC=null;render()});
+["q","co","st","ku"].forEach(i=>$(i).oninput=()=>{SEL=ANC=null;render()});
 const md=h=>{$("mb").innerHTML=h;$("mo").style.display="flex"},cl=()=>$("mo").style.display="none";
 function hzDlg(id){const p=P.find(q=>q.id==id),e=eff(p);
  md(e?`<b>${p.nm}</b><p>${tr("hzAlready",e)}</p><div class="bt"><button class="pri" onclick="hzSet('${id}','')">${tr("hzCancel")}</button><button onclick="cl()">${tr("close")}</button></div>`
