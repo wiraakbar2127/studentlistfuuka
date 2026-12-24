@@ -168,13 +168,13 @@ const sg=(p,x)=>{const s=SEED[p.id];if(!s)return"";const c=s[1][dn(x)-dn(s[0])];
 const gs=(p,x)=>{const u=D[x]&&D[x][p.id];return u!==undefined?(u==="-"?"":u):sg(p,x)};
 const eff=p=>HZ[p.id]!==undefined?HZ[p.id]:p.as;
 let L=ld("lang","id");
-const TX={id:{title:"Absensi 出席管理",search:"Cari nama / kode…",allco:"Semua perusahaan",st0:"Semua siswa",st1:"Belum 配属 (aktif)",st2:"Sudah 配属",add:"+ Tambah siswa",today:"Hari ini",lg:"<svg viewBox='0 0 30 20'><rect width='30' height='20' fill='#fff'/><circle cx='15' cy='10' r='6' fill='#bc002d'/><rect width='30' height='20' fill='none' stroke='#cfd6e0'/></svg>",dl:"Download",piket:"Piket",rapor:"Rapor",rpSaved:d=>`Tersimpan ${d}`,rpNone:"Belum ada",copy:"Salin",paste:"Tempel",clr:"Kosongkan",unsel:"Batal pilih",selm:"Pilih blok",
+const TX={id:{title:"Absensi 出席管理",search:"Cari nama / kode / kaisha…",allco:"Semua perusahaan",st0:"Semua siswa",st1:"Belum 配属 (aktif)",st2:"Sudah 配属",add:"+ Tambah siswa",today:"Hari ini",lg:"<svg viewBox='0 0 30 20'><rect width='30' height='20' fill='#fff'/><circle cx='15' cy='10' r='6' fill='#bc002d'/><rect width='30' height='20' fill='none' stroke='#cfd6e0'/></svg>",dl:"Download",piket:"Piket",rapor:"Rapor",rpSaved:d=>`Tersimpan ${d}`,rpNone:"Belum ada",copy:"Salin",paste:"Tempel",clr:"Kosongkan",unsel:"Batal pilih",selm:"Pilih blok",
 legend:"Ketuk kotak: kosong → ◯ hadir → 奥 Okumura → 遅 telat → 欠 absen → 病 sakit → 休 libur. Merah = Sabtu/Minggu/libur. Abu-abu = belum masuk Jepang. Garis-garis = sudah 配属 (data tetap tersimpan).",
 nm:"氏名 Nama",nmS:"Nama",tot:"合計<br>hari",info:(a,b,c)=>`Tampil ${a} siswa · aktif ${b} · sudah 配属 ${c}`,
 hzAlready:e=>`Sudah 配属 (${e}). Batalkan 配属?`,hzCancel:"Ya, batalkan",close:"Tutup",hzAsk:"Siswa ini berangkat ke perusahaan (配属). Data absen tetap tersimpan.",hzDate:"Tanggal 配属",save:"Simpan",cancel:"Batal",
 fEdit:"Edit siswa",fG:"Jenis kelamin 性別",fSns:"Kontak SNS",fTel:"",crTitle:"Atur foto",crHint:"Geser foto untuk mengatur posisi, slider untuk zoom",crOk:"Gunakan",fNew:"Tambah siswa baru",pick:"Pilih foto",fName:"Nama (huruf latin)",fKana:"Nama katakana (boleh kosong)",fBirth:"Tanggal lahir",fCo:"Perusahaan",fJob:"Pekerjaan",fUn:"Koperasi (組合)",fCtry:"Negara",fEn:"Tanggal masuk Jepang (入国日)",fAs:"Tanggal 配属 (boleh kosong)",
 c_ID:"Indonesia",c_VN:"Vietnam",c_TH:"Thailand",c_CN:"China",c_x:"Lainnya",code:"Kode",notyet:"belum",went:"sudah berangkat",abs:"Absensi",yrs:n=>` (${n} th)`,addPh:"Tambah foto",chPh:"Ganti foto",edit:"Edit",delAsk:"Hapus siswa ini dari daftar?",delYes:"Hapus"},
-jp:{title:"出席管理",search:"名前・コードで検索…",allco:"全ての会社",st0:"全員",st1:"配属前（在籍中）",st2:"配属済み",add:"+ 生徒追加",today:"今日",lg:"<svg viewBox='0 0 30 20'><rect width='30' height='10' fill='#e70011'/><rect y='10' width='30' height='10' fill='#fff'/><rect width='30' height='20' fill='none' stroke='#cfd6e0'/></svg>",dl:"ダウンロード",piket:"掃除当番",rapor:"評価報告書",rpSaved:d=>`保存済み ${d}`,rpNone:"未保存",copy:"コピー",paste:"貼り付け",clr:"クリア",unsel:"選択解除",selm:"範囲選択",
+jp:{title:"出席管理",search:"名前・コード・会社で検索…",allco:"全ての会社",st0:"全員",st1:"配属前（在籍中）",st2:"配属済み",add:"+ 生徒追加",today:"今日",lg:"<svg viewBox='0 0 30 20'><rect width='30' height='10' fill='#e70011'/><rect y='10' width='30' height='10' fill='#fff'/><rect width='30' height='20' fill='none' stroke='#cfd6e0'/></svg>",dl:"ダウンロード",piket:"掃除当番",rapor:"評価報告書",rpSaved:d=>`保存済み ${d}`,rpNone:"未保存",copy:"コピー",paste:"貼り付け",clr:"クリア",unsel:"選択解除",selm:"範囲選択",
 legend:"セルをタップ：空白 → ◯出席 → 奥 奥村先生 → 遅 遅刻 → 欠 欠席 → 病 病気 → 休 休み。赤＝土日・休み。灰色＝入国前。斜線＝配属済み（データは保存されます）。",
 nm:"氏名",nmS:"氏名",tot:"合計<br>日数",info:(a,b,c)=>`表示 ${a}名 · 在籍 ${b}名 · 配属済み ${c}名`,
 hzAlready:e=>`配属済み（${e}）。配属を取り消しますか？`,hzCancel:"取り消す",close:"閉じる",hzAsk:"この生徒は会社へ配属されます。出席データは保存されます。",hzDate:"配属日",save:"保存",cancel:"キャンセル",
@@ -218,11 +218,11 @@ function kecil(src){let out="";for(const w of [150,130,110,90])for(const q of [.
 async function kecilkanLama(){for(const[key,obj]of[["ph",PH],["rapor",RP]]){const found=[];(function walk(o){if(o&&typeof o=="object")Object.keys(o).forEach(k=>{const v=o[k];if(typeof v=="string"){if(v.startsWith("data:image/")&&v.length>FMAX)found.push([o,k])}else walk(v)})})(obj);
  let n=0;for(const[o,k]of found){try{const im=new Image();im.src=o[k];await im.decode();const v=kecil(im);if(v.length<o[k].length){o[k]=v;n++}}catch(e){}}if(n)sv(key,obj)}}
 const MOB=matchMedia("(max-width:720px),(pointer:coarse) and (max-height:500px)");
-function mobList(g){const q=$("q").value.toLowerCase(),rs=P.filter(p=>q?(p.nm+p.id).toLowerCase().includes(q):!eff(p));
+function mobList(g){const q=$("q").value.toLowerCase(),rs=P.filter(p=>q?(p.nm+" "+p.id+" "+p.co).toLowerCase().includes(q):!eff(p));
  g.innerHTML=mobHead()+(rs.map(p=>`<button class="ml2" data-p="${p.id}"><i>${p.no}</i><span><b>${esc(p.nm)}</b><small>${esc(p.co)}</small></span></button>`).join("")||`<p style="padding:12px">${L=="jp"?"該当者なし":"Tidak ada siswa"}</p>`);syncHs()}
 function render(){const g=$("g"),sl=g.scrollLeft,st=g.scrollTop;mkDays();document.body.classList.toggle("mob",MOB.matches);if(MOB.matches){mobList(g);return}
  const q=$("q").value.toLowerCase(),c=$("co").value,f=$("st").value,ku=$("ku").value;
- const rs=P.filter(p=>(!ku||p.un==ku)&&(!c||p.co==c)&&(!q||(p.nm+p.id).toLowerCase().includes(q))&&(!f||(f=="d")==!!eff(p)));
+ const rs=P.filter(p=>(!ku||p.un==ku)&&(!c||p.co==c)&&(!q||(p.nm+" "+p.id+" "+p.co).toLowerCase().includes(q))&&(!f||(f=="d")==!!eff(p)));
  let ms="",last="",n=0;
  let mi=0;const mh=()=>`<th class="m m${mi%3}${mi?" ms":""}" colspan="${n}"><span class="ml">${ml(last)}</span></th>`;days.forEach(d=>{const m=d.x.slice(0,7);if(m!=last){if(last){ms+=mh();mi++}last=m;n=0}n++});ms+=mh();
  const ds=days.map(d=>`<th class="d m${d.mx%3}${d.we?" we":""}${d.x==TODAY?" tdy":""}${d.ms?" ms":""}" id="d_${d.x}">${+d.x.slice(8)}<br>${wdn(d.w)}</th>`).join("");
