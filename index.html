@@ -120,6 +120,11 @@ body.mob #q{font-size:1rem;padding:10px 12px}
 body.mob #g{max-height:none;overflow:visible}
 .ml2{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none;text-align:left;font-size:.95rem}
 .ml2 i{font-style:normal;color:var(--mu);min-width:2em}.ml2 small{display:block;font-size:.75rem}.ml2:last-child{border-bottom:0}
+.mh{display:flex;gap:8px;padding:10px}.mh button{min-height:44px}.mh .mtk{flex:1}.mh .lgb{flex:none;width:60px;display:flex;align-items:center;justify-content:center}.mh .lgb svg{width:30px;height:20px}
+#tk{display:none;position:fixed;inset:0;z-index:40;overflow:auto;background:#eef2f7;color:#111827;padding:0 10px 70px}
+.th{position:sticky;top:0;display:flex;gap:10px;align-items:center;background:#eef2f7;padding:10px 0;padding-top:calc(10px + env(safe-area-inset-top,0px))}.th>b{flex:1}.th select,.th button{min-height:42px;font-size:1rem}
+.tc1{background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:10px;margin-bottom:8px}.tn{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tf label{font-size:.75rem;text-align:center}.tf input{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;text-align:center}
 </style></head><body>
 <h1 data-t="title"></h1>
 <div id="warn"></div>
@@ -191,9 +196,23 @@ function row(p){const e=eff(p),t=tot(p);
  return`<tr id="r_${p.id}"${e?' class="done"':""}><td class="s0">${p.no}</td><td class="s1"><div class="nc"><div><b class="nmb" data-p="${p.id}">${p.nm}</b><br><small>${p.co}</small></div><span class="ac"><button class="ib" data-ed="${p.id}" title="${tr("edit")}"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button class="ib del" data-del="${p.id}" title="${tr("delYes")}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></div></td>${c}`+
  `<td class="r r5">${t.H+t.O}</td><td class="r r4">${t.T}</td><td class="r r3">${t.A}</td><td class="r r2">${t.S}</td><td class="r r1">${t.H+t.O+t.T+t.R}</td>`+
  `<td class="r r0"><button class="hb${e?" on":""}" data-h="${p.id}">${e?"配属済<br>"+e.slice(5):"配属"}</button></td></tr>`}
+/* HP: pilihan bahasa + isi nilai 体力 */
+const TKT={id:{btn:"体力",close:"Tutup",tes:"Tes",f:["Push up","Sit up","Menit","Detik"],none:"Tidak ada siswa aktif"},jp:{btn:"体力",close:"閉じる",tes:"テスト",f:["腕立て","腹筋","分","秒"],none:"在籍中の生徒はいません"}};
+const tkt=()=>TKT[L]||TKT.id;
+function mobHead(){return`<div class="mh"><button class="mtk" onclick="tkOpen()">${tkt().btn}</button><button class="lgb" onclick="setL()" title="Bahasa / 言語" aria-label="Bahasa / 言語">${tr("lg")}</button></div>`}
+function tkBox(){let e=$("tk");if(e)return e;e=document.createElement("div");e.id="tk";document.body.appendChild(e);
+ e.addEventListener("input",ev=>{const t=ev.target,[x,id]=(t.dataset.tk||"").split("|");if(!id)return;const d=+localStorage.getItem("tkD")||1,o=NV.skill.b[id]=NV.skill.b[id]||{},m=o[d]=o[d]||{};
+  if(t.value==="")delete m[x];else m[x]=t.value;if(!Object.keys(m).length)delete o[d];sv("nilai",NV);tkScore(id,d)});
+ e.addEventListener("change",ev=>{if(ev.target.id=="tkd"){localStorage.setItem("tkD",ev.target.value);tkOpen()}});return e}
+function tkScore(id,d){const v=sks(id,d),el=$("tks_"+id);if(el)el.textContent=v===null?"–":v}
+function tkOpen(){const e=tkBox(),T=tkt(),d=+localStorage.getItem("tkD")||1,rs=nact(),n=NT.find(t=>t.k=="skill").n;sessionStorage.setItem("tk","1");
+ e.innerHTML=`<div class="th"><b>体力</b><select id="tkd">${Array.from({length:n},(_,i)=>`<option value="${i+1}"${i+1==d?" selected":""}>${T.tes} ${i+1}</option>`).join("")}</select><button onclick="tkClose()">${T.close}</button></div>`+
+ (rs.map(p=>{const m=(NV.skill.b[p.id]||{})[d]||{};return`<div class="tc1"><div class="tn"><span>${p.no}. <b>${esc(p.nm)}</b></span><b id="tks_${p.id}"></b></div><div class="tf">${["p","s","m","c"].map((x,i)=>`<label>${T.f[i]}<input type="number" min="0" inputmode="numeric" data-tk="${x}|${p.id}" value="${esc(m[x]??"")}"></label>`).join("")}</div></div>`}).join("")||`<p>${T.none}</p>`);
+ rs.forEach(p=>tkScore(p.id,d));e.style.display="block"}
+function tkClose(){sessionStorage.removeItem("tk");const e=$("tk");if(e)e.style.display="none"}
 const MOB=matchMedia("(max-width:720px),(pointer:coarse) and (max-height:500px)");
 function mobList(g){const q=$("q").value.toLowerCase(),rs=P.filter(p=>q?(p.nm+p.id).toLowerCase().includes(q):!eff(p));
- g.innerHTML=rs.map(p=>`<button class="ml2" data-p="${p.id}"><i>${p.no}</i><span><b>${esc(p.nm)}</b><small>${esc(p.co)}</small></span></button>`).join("")||`<p style="padding:12px">${L=="jp"?"該当者なし":"Tidak ada siswa"}</p>`;syncHs()}
+ g.innerHTML=mobHead()+(rs.map(p=>`<button class="ml2" data-p="${p.id}"><i>${p.no}</i><span><b>${esc(p.nm)}</b><small>${esc(p.co)}</small></span></button>`).join("")||`<p style="padding:12px">${L=="jp"?"該当者なし":"Tidak ada siswa"}</p>`);syncHs()}
 function render(){const g=$("g"),sl=g.scrollLeft,st=g.scrollTop;mkDays();document.body.classList.toggle("mob",MOB.matches);if(MOB.matches){mobList(g);return}
  const q=$("q").value.toLowerCase(),c=$("co").value,f=$("st").value;
  const rs=P.filter(p=>(!c||p.co==c)&&(!q||(p.nm+p.id).toLowerCase().includes(q))&&(!f||(f=="d")==!!eff(p)));
@@ -600,7 +619,7 @@ function bkLoad(inp){const f=inp.files[0];inp.value="";if(!f)return;const r=new 
  if(!o){md(`<p>${tr("bkBad")}</p><div class="bt"><button onclick="cl()">${tr("close")}</button></div>`);return}
  BKO=o;md(`<b>${tr("bkT")}</b><p>${tr("bkAsk")}</p><p style="font-size:.8rem;color:var(--mu)">${o.ts?new Date(o.ts).toLocaleString(L=="jp"?"ja-JP":"id-ID"):""}</p><div class="bt"><button class="pri" style="background:#dc2626" onclick="bkApply(BKO)">${tr("bkYes")}</button><button onclick="cl()">${tr("cancel")}</button></div>`)};r.readAsText(f)}
 function bkApply(o){try{clearTimeout(nvT);nvT=0;const only=Object.keys(o.d).join()=="seed";DKEYS.forEach(k=>{if(o.d[k]!=null)localStorage.setItem(k,JSON.stringify(o.d[k]));else if(!only&&k!="seed")localStorage.removeItem(k)});localStorage.setItem("_dirty",1);const t=o.ts||Date.now();localStorage.setItem("_mod",t);localStorage.setItem("_bk",t);localStorage.setItem("_skip",EMB.ts||0);location.reload()}catch(e){cl();note(tr("saveFail"))}}
-MOB.addEventListener("change",()=>render());
+MOB.addEventListener("change",()=>{if(!MOB.matches)tkClose();render()});if(MOB.matches&&sessionStorage.getItem("tk"))setTimeout(tkOpen);
 function bkInit(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
  try{if(!gm("_mod")&&DKEYS.some(k=>localStorage.getItem(k)!==null))localStorage.setItem("_mod",Date.now())}catch(e){}
  bkDot();
