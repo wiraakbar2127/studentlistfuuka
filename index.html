@@ -242,17 +242,19 @@ function hzDlg(id){const p=P.find(q=>q.id==id),e=eff(p);
  :`<b>${p.nm}</b><p>${tr("hzAsk")}</p><label>${tr("hzDate")}</label><input type="date" id="hd" value="${TODAY}"><div class="bt"><button class="pri" onclick="hzSet('${id}',$('hd').value)">${tr("save")}</button><button onclick="cl()">${tr("cancel")}</button></div>`)}
 function hzSet(id,v){HZ[id]=v;sv("hz",HZ);cl();render()}
 /* pilihan gulir + bisa ketik sendiri; yang terbaru di atas */
-function pilihan(inputId,key){const inp=$(inputId),t="t"+key;
- const vals=[...new Set([...P].sort((a,b)=>(b[t]||0)-(a[t]||0)||(a.id<b.id?1:-1)).map(p=>p[key]).filter(v=>v&&v!="-"))];
+const KUNI=["ID","VN","TH","CN"],kuniNama=k=>!k||k=="-"?"":KUNI.includes(k)?tr("c_"+k):k;
+function kuniKode(v){v=v.trim();if(!v)return"-";const t=v.toLowerCase();return KUNI.find(k=>[k,TX.id["c_"+k],TX.jp["c_"+k]].some(n=>n.toLowerCase()==t))||v}
+function pilihan(inputId,key,nama=v=>v,tetap=[]){const inp=$(inputId),t="t"+key;
+ const vals=[...new Set([...P].sort((a,b)=>(b[t]||0)-(a[t]||0)||(a.id<b.id?1:-1)).map(p=>nama(p[key])).filter(v=>v&&v!="-").concat(tetap))];
  const box=document.createElement("div");box.className="pl";inp.after(box);inp.autocomplete="off";inp.placeholder=(L=="jp"?"選ぶか入力":"Pilih atau ketik sendiri")+" ▾";
  const show=q=>{box.textContent="";vals.filter(v=>v.toLowerCase().includes(q)).forEach(v=>{const b=document.createElement("button");b.type="button";b.textContent=v;b.onclick=()=>{inp.value=v;box.style.display="none"};box.appendChild(b)});box.style.display=box.firstChild?"block":"none";box.scrollTop=0};
  inp.onfocus=inp.onclick=()=>show("");inp.oninput=()=>show(inp.value.trim().toLowerCase());inp.onblur=()=>box.style.display="none";box.onmousedown=e=>e.preventDefault()}
 function addDlg(id){const p=id?P.find(q=>q.id==id):{},v=(k,d)=>(p[k]||d||"").toString().replace(/"/g,"&quot;"),e=id?eff(p)||"":"";
  PEND=id?(PH[id]||null):null;const pc=PEND,CT=[["ID","c_ID"],["VN","c_VN"],["TH","c_TH"],["CN","c_CN"],["-","c_x"]];
- md(`<b>${tr(id?"fEdit":"fNew")}</b><div class="av" id="pv"${pc?` style="background:url('${pc}') center/cover"`:""}>${pc?"":"?"}</div><label style="text-align:center"><span style="color:var(--ac);cursor:pointer;font-size:.8rem">${tr("pick")}</span><input type="file" accept="image/*" hidden onchange="prevPh(this)"></label><label>${tr("fName")}</label><input id="fn" value="${v("nm")}"><label>${tr("fKana")}</label><input id="fl" value="${v("kana")}"><label>${tr("fBirth")}</label><input type="date" id="fb" value="${v("b")}"><label>${tr("fCo")}</label><input id="fc" value="${v("co")}"><label>${tr("fJob")}</label><input id="fj" value="${v("job")}"><label>${tr("fUn")}</label><input id="fu" value="${v("un")}"><label>${tr("fSns")}</label><input id="fs" placeholder="WhatsApp / Facebook / +81..." value="${v("sns")}"><label>${tr("fCtry")}</label><select id="fk">${CT.map(o=>`<option value="${o[0]}"${o[0]==p.k?" selected":""}>${tr(o[1])}</option>`).join("")}</select><label>${tr("fG")}</label><select id="fg"><option value=""></option><option value="男"${p.g=="男"?" selected":""}>男</option><option value="女"${p.g=="女"?" selected":""}>女</option></select><label>${tr("fEn")}</label><input type="date" id="fe" value="${v("en",TODAY)}"><label>${tr("fAs")}</label><input type="date" id="fa" value="${e}"><div class="bt"><button class="pri" onclick="addOk('${id||""}')">${tr("save")}</button><button onclick="cl()">${tr("cancel")}</button></div>`);pilihan("fu","un");pilihan("fj","job");pilihan("fc","co")}
+ md(`<b>${tr(id?"fEdit":"fNew")}</b><div class="av" id="pv"${pc?` style="background:url('${pc}') center/cover"`:""}>${pc?"":"?"}</div><label style="text-align:center"><span style="color:var(--ac);cursor:pointer;font-size:.8rem">${tr("pick")}</span><input type="file" accept="image/*" hidden onchange="prevPh(this)"></label><label>${tr("fName")}</label><input id="fn" value="${v("nm")}"><label>${tr("fKana")}</label><input id="fl" value="${v("kana")}"><label>${tr("fBirth")}</label><input type="date" id="fb" value="${v("b")}"><label>${tr("fCo")}</label><input id="fc" value="${v("co")}"><label>${tr("fJob")}</label><input id="fj" value="${v("job")}"><label>${tr("fUn")}</label><input id="fu" value="${v("un")}"><label>${tr("fSns")}</label><input id="fs" placeholder="WhatsApp / Facebook / +81..." value="${v("sns")}"><label>${tr("fCtry")}</label><input id="fk" value="${kuniNama(id?p.k:"ID").replace(/"/g,"&quot;")}"><label>${tr("fG")}</label><select id="fg"><option value=""></option><option value="男"${p.g=="男"?" selected":""}>男</option><option value="女"${p.g=="女"?" selected":""}>女</option></select><label>${tr("fEn")}</label><input type="date" id="fe" value="${v("en",TODAY)}"><label>${tr("fAs")}</label><input type="date" id="fa" value="${e}"><div class="bt"><button class="pri" onclick="addOk('${id||""}')">${tr("save")}</button><button onclick="cl()">${tr("cancel")}</button></div>`);pilihan("fu","un");pilihan("fj","job");pilihan("fc","co");pilihan("fk","k",kuniNama,KUNI.map(kuniNama))}
 function addOk(id){const nw=!id,nm=$("fn").value.trim().toUpperCase();if(!nm||!$("fe").value){$("fn").style.borderColor="#dc2626";return}
- const f={nm,kana:$("fl").value.trim(),b:$("fb").value,co:$("fc").value.trim()||"-",job:$("fj").value.trim()||"-",un:$("fu").value.trim(),sns:$("fs").value.trim(),k:$("fk").value,g:$("fg").value,en:$("fe").value};
- const lama=id?P.find(q=>q.id==id):{};["co","job","un"].forEach(k=>f["t"+k]=f[k]!==lama[k]?Date.now():lama["t"+k]||0);
+ const f={nm,kana:$("fl").value.trim(),b:$("fb").value,co:$("fc").value.trim()||"-",job:$("fj").value.trim()||"-",un:$("fu").value.trim(),sns:$("fs").value.trim(),k:kuniKode($("fk").value),g:$("fg").value,en:$("fe").value};
+ const lama=id?P.find(q=>q.id==id):{};["co","job","un","k"].forEach(k=>f["t"+k]=f[k]!==lama[k]?Date.now():lama["t"+k]||0);
  if(id){const p=P.find(q=>q.id==id);Object.assign(p,f);if(p.x)sv("extra",X);else{ED[id]=f;sv("ed",ED)}HZ[id]=$("fa").value;sv("hz",HZ)}
  else{const s=Object.assign(f,{id:"FK"+String(Math.max(78,...P.map(p=>+p.id.slice(2)),...GN.map(g=>+g.slice(2)))+1).padStart(4,"0"),no:Math.max(0,...P.map(p=>p.no))+1,as:$("fa").value,x:1});X.push(s);sv("extra",X);P.push(s);id=s.id}
  if(PEND){PH[id]=PEND;sv("ph",PH)}
@@ -339,7 +341,7 @@ function csv(){
   m.mrg(r,1,r+1,1,p.no,b());
   m.mrg(r,2,r+1,4,p.nm,b({sh:1}));
   m.mrg(r,5,r+1,6,p.kana||"",b({sh:1}));
-  m.mrg(r,7,r+1,8,CJ[p.k]||"",b({sh:1}));
+  m.mrg(r,7,r+1,8,CJ[p.k]||(p.k!="-"&&p.k)||"",b({sh:1}));
   m.mrg(r,9,r+1,9,xser(p.b),b({sz:17,nf:'yyyy"年"m"月"d"日"',sh:1}));
   m.mrg(r,10,r+1,10,p.g||"",b());
   m.mrg(r,11,r+1,11,p.job&&p.job!="-"?p.job:"",b({sh:1}));
@@ -397,7 +399,7 @@ function showOv(t,html,k){OVK=k;$("ot").textContent=t;$("ov").style.display="fle
 function closeOv(){$("ov").style.display="none";$("fr").srcdoc="";OVK=null;render()}
 const inj=(h,o)=>h.replace("/*INIT*/",()=>o.replace(/</g,"\\u003c"));
 function openRapor(id){const p=P.find(q=>q.id==id),jc={ID:"インドネシア",VN:"ベトナム",TH:"タイ",CN:"中国"},c1=v=>v&&v!="-"?v:"";cl();
- const init=Object.assign({name:p.nm,kana:p.kana||"",contact:p.sns||"",country:jc[p.k]||"",birth:p.b||"",union:p.un||"",company:c1(p.co),job:c1(p.job),entry:p.en||"",assign:eff(p)||"",photo:PH[id]||"",period:"",date:"",ev:"",skill:"C",hira:"C",kata:"C",word:"C",conv:"C",week:"C",a0:"C",a1:"C",a2:"C",a3:"C",c0:"",c1:"",c2:""},RP[id]||{},nvLetters(id));
+ const init=Object.assign({name:p.nm,kana:p.kana||"",contact:p.sns||"",country:jc[p.k]||(p.k!="-"&&p.k)||"",birth:p.b||"",union:p.un||"",company:c1(p.co),job:c1(p.job),entry:p.en||"",assign:eff(p)||"",photo:PH[id]||"",period:"",date:"",ev:"",skill:"C",hira:"C",kata:"C",word:"C",conv:"C",week:"C",a0:"C",a1:"C",a2:"C",a3:"C",c0:"",c1:"",c2:""},RP[id]||{},nvLetters(id));
  showOv(tr("rapor")+" · "+p.nm,inj(RAPOR_TPL,"window.__INIT="+JSON.stringify(init)+";"),{t:"r",id})}
 function openPiket(){const nm=P.filter(p=>!eff(p)).map(p=>p.nm);
  showOv(tr("piket"),inj(PIKET_TPL,"window.__PK="+JSON.stringify(ld("piket",null))+";window.__NAMES="+JSON.stringify(nm)+";"),{t:"p"})}
