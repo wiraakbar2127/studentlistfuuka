@@ -126,6 +126,7 @@ body.mob #g{max-height:none;overflow:visible}
 .tc1{background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:10px;margin-bottom:8px}.tn{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
 .tf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.tf label{font-size:.75rem;text-align:center}.tf input{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;text-align:center}
 .pl{display:none;max-height:170px;overflow-y:auto;border:1px solid var(--bd);border-radius:8px;margin-top:4px;overscroll-behavior:contain}.pl button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:10px}
+.jml{display:flex;justify-content:space-between;align-items:center;margin:0 10px 8px;padding:10px 14px;border:1px solid var(--bd);border-radius:10px}.jml b{font-size:1.4rem}
 </style></head><body>
 <h1 data-t="title"></h1>
 <div id="warn"></div>
@@ -201,7 +202,7 @@ function row(p){const e=eff(p),t=tot(p);
 /* HP: pilihan bahasa + isi nilai 体力 */
 const TKT={id:{btn:"体力",close:"Tutup",tes:"Tes",f:["Push up","Sit up","Menit","Detik"],none:"Tidak ada siswa aktif"},jp:{btn:"体力",close:"閉じる",tes:"テスト",f:["腕立て","腹筋","分","秒"],none:"在籍中の生徒はいません"}};
 const tkt=()=>TKT[L]||TKT.id;
-function mobHead(){return`<div class="mh"><button class="mtk" onclick="tkOpen()">${tkt().btn}</button><button class="lgb" onclick="setL()" title="Bahasa / 言語" aria-label="Bahasa / 言語">${tr("lg")}</button></div>`}
+function mobHead(){return`<div class="mh"><button class="mtk" onclick="tkOpen()">${tkt().btn}</button><button class="lgb" onclick="setL()" title="Bahasa / 言語" aria-label="Bahasa / 言語">${tr("lg")}</button></div><div class="jml"><span>${L=="jp"?"在籍中の実習生":"Jisshusei aktif"}</span><b>${nact().length}${L=="jp"?"人":" orang"}</b></div>`}
 function tkBox(){let e=$("tk");if(e)return e;e=document.createElement("div");e.id="tk";document.body.appendChild(e);
  e.addEventListener("input",ev=>{const t=ev.target,[x,id]=(t.dataset.tk||"").split("|");if(!id)return;const d=+localStorage.getItem("tkD")||1,o=NV.skill.b[id]=NV.skill.b[id]||{},m=o[d]=o[d]||{};
   if(t.value==="")delete m[x];else m[x]=t.value;if(!Object.keys(m).length)delete o[d];sv("nilai",NV);tkScore(id,d)});
@@ -231,7 +232,7 @@ function render(){const g=$("g"),sl=g.scrollLeft,st=g.scrollTop;mkDays();documen
  g.scrollLeft=sl;g.scrollTop=st;markSel();syncHs()}
 function jump(){const h=$("d_"+TODAY),g=$("g");if(h)g.scrollLeft+=h.getBoundingClientRect().left-g.querySelector("th.s1").getBoundingClientRect().right-2}
 $("g").onclick=e=>{const td=e.target.closest("td.c");
- if(td){if(e.shiftKey){selTo(td);return}ANC=pos(td);SEL=null;const[id,x]=td.dataset.k.split("|"),p=P.find(q=>q.id==id),o=["","H","O","T","A","S","R"],i=o.indexOf(gs(p,x)),n=i<0?"H":o[(i+1)%7],d=D[x]=D[x]||{};
+ if(td){if(e.shiftKey){selTo(td);return}const at=pos(td),sama=SEL&&[SEL.a,SEL.b].every(q=>q[0]==at[0]&&q[1]==at[1]);ANC=at;SEL={a:at,b:at};if(!sama){markSel();return}const[id,x]=td.dataset.k.split("|"),p=P.find(q=>q.id==id),o=["","H","O","T","A","S","R"],i=o.indexOf(gs(p,x)),n=i<0?"H":o[(i+1)%7],d=D[x]=D[x]||{};
   if(n)d[id]=n;else if(sg(p,x))d[id]="-";else delete d[id];sv("absen",D);$("r_"+id).outerHTML=row(p);markSel();return}
  const pn=e.target.closest("[data-p]");if(pn)return pfDlg(pn.dataset.p);const ed=e.target.closest("[data-ed]");if(ed)return addDlg(ed.dataset.ed);
  const b=e.target.closest("[data-h]");if(b)return hzDlg(b.dataset.h);const dl=e.target.closest("[data-del]");if(dl)delDlg(dl.dataset.del)};
